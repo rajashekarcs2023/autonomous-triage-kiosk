@@ -89,12 +89,48 @@ A keyword-based classifier categorizes each patient:
 
 Keyword lists live in `intake_agent.py` — easily swappable for an LLM classifier.
 
-## Files
+## Repository layout
 
-- `intake_agent.py` — voice intake + Arduino presence + triage classifier + action orchestration
-- `arm_agent.py` — TCP server that maps action names to `lerobot-replay` subprocess calls
-- `read_arduino.py` — standalone Arduino serial monitor (debugging)
-- `doc.md` — long-form project writeup (inspiration, challenges, what's next)
+```
+autonomous-triage-kiosk/
+├── intake_agent.py          # voice intake, Arduino listener, triage classifier
+├── arm_agent.py             # TCP server — maps action names to lerobot-replay
+├── read_arduino.py          # debugging helper for the HC-SR04 sensor
+├── doc.md                   # long-form project writeup
+├── requirements.txt
+├── arduino/
+│   └── presence_sensor.ino  # HC-SR04 firmware with hysteresis + edge events
+├── calibration/
+│   ├── so101_follower.json  # reference calibration (joint ids, offsets, limits)
+│   └── so101_leader.json
+├── dataset_info/
+│   ├── kiosk_motions_info.json   # LeRobot v3.0 schema snapshot
+│   ├── kiosk_motions_stats.json  # per-feature statistics
+│   └── pick_drop_right_info.json
+├── scripts/
+│   ├── calibrate_follower.sh     # one-time arm calibration
+│   ├── calibrate_leader.sh
+│   ├── teleop_free.sh            # live teleop with camera preview
+│   ├── record_motion.sh          # append a new teleop demonstration
+│   ├── replay_motion.sh          # replay any episode on the physical arm
+│   ├── delete_episode.sh         # prune bad episodes from a dataset
+│   └── run_kiosk.sh              # launch arm_agent + intake_agent together
+└── docs/
+    ├── ARCHITECTURE.md           # two-agent design, protocol, failure modes
+    ├── SETUP.md                  # zero-to-running walkthrough
+    ├── MOTIONS.md                # motion library, recording protocol
+    └── TRIAGE.md                 # classifier tiers, keywords, LLM migration path
+```
+
+## Datasets
+
+All kiosk motions are hosted on the Hugging Face Hub:
+
+- [`rajv24/kiosk_motions`](https://huggingface.co/datasets/rajv24/kiosk_motions)
+- [`rajv24/pick_drop_right`](https://huggingface.co/datasets/rajv24/pick_drop_right)
+
+Each episode is a 30-fps recording of the SO-101 follower arm executing a
+single macro motion, with synchronized top + side camera views.
 
 ## Next steps
 
