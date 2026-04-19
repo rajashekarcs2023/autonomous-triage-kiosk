@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# IDE / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# LeRobot caches / datasets (we don't want to push any HF cache)
+.cache/
+wandb/
+outputs/
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+
+# Env / secrets
+.env
+.env.*
+*.key
+*.pem
+credentials.json
+token.json
+
+# Logs
+*.log
+logs/
