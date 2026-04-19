@@ -132,6 +132,17 @@ All kiosk motions are hosted on the Hugging Face Hub:
 Each episode is a 30-fps recording of the SO-101 follower arm executing a
 single macro motion, with synchronized top + side camera views.
 
+## Our robot setup
+
+<p align="center">
+  <img src="images/1.jpeg" alt="Kiosk hardware setup — SO-101 arm, tokens, and vitals instruments" width="90%"/>
+</p>
+
+<p align="center">
+  <img src="images/2.jpeg" alt="SO-101 follower arm picking up a triage token" width="45%"/>
+  <img src="images/3.jpeg" alt="Arm presenting a vitals instrument to the patient" width="45%"/>
+</p>
+
 ## Next steps
 
 - Replace keyword triage with an LLM (GPT-4 / medical fine-tune)
