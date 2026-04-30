@@ -21,6 +21,7 @@ An autonomous medical intake kiosk built on the [LeRobot](https://github.com/hug
                                        ▼       │
                                    macOS say / SpeechRecognition
 ```
+<img width="385" height="225" alt="Screenshot 2026-04-30 at 3 56 38 PM" src="https://github.com/user-attachments/assets/36aafb8b-c9cc-4d3d-b139-664932c397e7" />
 
 ## Action catalog
 
