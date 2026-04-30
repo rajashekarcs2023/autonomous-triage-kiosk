@@ -1,5 +1,7 @@
 # Autonomous Triage Kiosk
 
+Demo Video : https://www.youtube.com/shorts/d_XY5jJ6XBA
+
 > A robot arm that triages ER patients in under a minute. Takes your vitals, hands you a priority token. Zero wait.
 
 An autonomous medical intake kiosk built on the [LeRobot](https://github.com/huggingface/lerobot) SO-101 arm, an Arduino ultrasonic sensor, and a voice-driven intake loop. When a patient approaches, the arm waves hello, asks their symptoms, presents the relevant vitals instruments (pulse oximeter / thermometer / BP cuff), classifies their case, and hands them a red / yellow / green priority token — all before a human provider is involved.
